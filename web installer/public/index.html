@@ -4,43 +4,72 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>FeraExam — Sedang Maintenance</title>
+<title>FeraExam — Tidak Beroperasi</title>
 <link rel="icon" type="image/png" href="logo.png" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#0A0A0A; --panel:#151515; --bone:#EDE9DF; --red:#F04438; --blue:#2458FF; --ash:#777; --ember:#FF792F; }
+  :root {
+    --bg: #0A0A0A;
+    --panel: #151515;
+    --bone: #EDE9DF;
+    --red: #F04438;
+    --blue: #2458FF;
+    --ash: #9A9892;
+    --ember: #FF792F;
+  }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
   body {
-    background: var(--bg); color: var(--bone); font-family: "IBM Plex Mono", monospace;
-    display: grid; place-items: center; padding: 20px; overflow-x: hidden;
+    background: var(--bg);
+    color: var(--bone);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-x: hidden;
     background-image:
       linear-gradient(to right, rgba(237,233,223,.04) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(237,233,223,.04) 1px, transparent 1px);
-    background-size: 32px 32px; animation: grid 6s linear infinite;
+    background-size: 32px 32px;
+    animation: grid 6s linear infinite;
   }
   @keyframes grid { to { background-position: 32px 32px; } }
 
-  .card { width: 100%; max-width: 480px; background: var(--panel); border: 1px solid var(--red);
-    box-shadow: 6px 6px 0 rgba(240,68,56,.25); animation: in .6s ease-out both; }
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--panel);
+    border: 1px solid var(--red);
+    box-shadow: 6px 6px 0 rgba(240,68,56,.25);
+    animation: in .6s ease-out both;
+  }
   @keyframes in { from { opacity: 0; transform: translateY(14px); } }
 
-  .bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1px solid rgba(237,233,223,.2);
-    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(237,233,223,.18);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
   .bar b { color: var(--red); }
-  .bar i { flex: 1; height: 8px; background: repeating-linear-gradient(0deg, rgba(237,233,223,.2) 0 1px, transparent 1px 3px); }
+  .bar i { flex: 1; height: 8px; background: repeating-linear-gradient(0deg, rgba(237,233,223,.18) 0 1px, transparent 1px 3px); }
 
-  .body { padding: 20px 28px 28px; text-align: center; }
+  .body { padding: 22px 30px 30px; text-align: center; }
 
   /* ---------- ROBOT ---------- */
-  .stage { width: 260px; margin: 0 auto 10px; }
+  .stage { width: 230px; margin: 0 auto 12px; }
   .stage svg { width: 100%; height: auto; display: block; overflow: visible; }
   .fb { transform-box: fill-box; transform-origin: center; }
-  .vb { transform-box: view-box; }
 
-  .robot { animation: float 3.2s ease-in-out infinite; }
+  .robot { animation: float 3.2s ease-in-out infinite; transform-origin: 120px 140px; transform-box: view-box; }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
-  .robot { transform-origin: 120px 140px; transform-box: view-box; }
 
   .shadow { animation: shadow 3.2s ease-in-out infinite; }
   @keyframes shadow { 50% { transform: scale(.7); opacity: .35; } }
@@ -62,7 +91,8 @@
   @keyframes sway { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-10deg); } }
 
   .led { animation: led 1.2s ease-in-out infinite; }
-  .led:nth-child(2) { animation-delay: .4s; } .led:nth-child(3) { animation-delay: .8s; }
+  .led:nth-child(2) { animation-delay: .4s; }
+  .led:nth-child(3) { animation-delay: .8s; }
   @keyframes led { 50% { opacity: .2; } }
 
   .flame { transform-origin: 50% 0; animation: flame .3s ease-in-out infinite alternate; }
@@ -76,23 +106,76 @@
   @keyframes drift { 50% { transform: translateY(-8px); } }
 
   .spark { opacity: 0; animation: spark 1.3s ease-out infinite; }
-  .spark.s2 { animation-delay: .06s; } .spark.s3 { animation-delay: .12s; }
-  @keyframes spark { 0%,40% { opacity: 0; transform: translate(0,0) scale(1); } 45% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); } }
+  .spark.s2 { animation-delay: .06s; }
+  .spark.s3 { animation-delay: .12s; }
+  @keyframes spark {
+    0%,40% { opacity: 0; transform: translate(0,0) scale(1); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); }
+  }
 
-  /* ---------- TEXT ---------- */
-  h1 { font-family: "Space Grotesk", sans-serif; font-size: 34px; text-transform: uppercase; line-height: 1; }
+  /* ---------- TEXT & CTA ---------- */
+  h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
   h1 em { color: var(--red); font-style: normal; }
-  .sub { margin-top: 10px; font-size: 13px; font-weight: 600; }
-  .sub::after { content: "_"; color: var(--red); animation: cur 1s steps(2) infinite; }
-  @keyframes cur { 50% { opacity: 0; } }
-  p { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--ash); }
 
-  .progress { margin: 22px 0 6px; height: 10px; border: 1px solid rgba(237,233,223,.35); padding: 2px; }
-  .progress div { height: 100%; width: 40%; background: var(--red); animation: slide 2.4s steps(14) infinite alternate; }
-  @keyframes slide { from { width: 8%; } to { width: 96%; } }
-  .status { display: flex; justify-content: space-between; font-size: 10px; color: var(--ash); text-transform: uppercase; }
+  .sub {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bone);
+    letter-spacing: -0.01em;
+  }
 
+  .desc {
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ash);
+    font-weight: 400;
+  }
+  .desc strong {
+    color: var(--bone);
+    font-weight: 600;
+  }
+
+  .actions {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-token {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--red);
+    box-shadow: 4px 4px 0 rgba(237,233,223,.15);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn-token:hover {
+    background: #d9382d;
+    transform: translate(-1px, -1px);
+  }
+  .btn-token:active {
+    transform: translate(1px, 1px);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -101,12 +184,11 @@
 </head>
 <body>
   <main class="card" role="status" aria-live="polite">
-    <div class="bar"><b>■ SYSTEM_NOTICE.EXE</b><i></i><span>503</span></div>
+    <div class="bar"><b>■ SYSTEM_NOTICE.EXE</b><i></i><span>OFFLINE</span></div>
     <div class="body">
 
       <div class="stage" aria-hidden="true">
         <svg viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg">
-          <!-- floating gears -->
           <g class="drift"><g class="gear fb">
             <circle cx="30" cy="70" r="15" fill="none" stroke="#777" stroke-width="7" stroke-dasharray="6.5 5.9"/>
             <circle cx="30" cy="70" r="12" fill="none" stroke="#777" stroke-width="3"/>
@@ -119,20 +201,17 @@
           <ellipse class="shadow fb" cx="120" cy="242" rx="42" ry="5" fill="#000" opacity=".6"/>
 
           <g class="robot">
-            <!-- thruster flame -->
             <g transform="translate(120 198)">
               <path class="flame" d="M-11 0 Q0 42 11 0 Z" fill="#FF792F"/>
               <path class="flame" d="M-6 0 Q0 24 6 0 Z" fill="#EDE9DF"/>
             </g>
 
-            <!-- left arm -->
             <g class="armL">
               <path d="M82 152 Q62 156 54 176" fill="none" stroke="#EDE9DF" stroke-width="10" stroke-linecap="round"/>
               <circle cx="54" cy="178" r="9" fill="#F04438"/>
               <circle cx="51" cy="175" r="2.5" fill="#fff" opacity=".5"/>
             </g>
 
-            <!-- body -->
             <rect x="106" y="124" width="28" height="16" rx="5" fill="#777"/>
             <path d="M84 138 H156 Q164 138 164 146 V176 Q164 198 142 198 H98 Q76 198 76 176 V146 Q76 138 84 138 Z" fill="#EDE9DF"/>
             <path d="M76 176 Q76 198 98 198 H142 Q164 198 164 176 V170 H76 Z" fill="#000" opacity=".12"/>
@@ -142,7 +221,6 @@
             <circle class="led" cx="134" cy="161" r="4.5" fill="#FF792F"/>
             <rect x="104" y="196" width="32" height="8" rx="3" fill="#777"/>
 
-            <!-- right arm + wrench -->
             <g class="armR">
               <path d="M158 152 Q178 156 186 172" fill="none" stroke="#EDE9DF" stroke-width="10" stroke-linecap="round"/>
               <line x1="186" y1="172" x2="206" y2="132" stroke="#777" stroke-width="6" stroke-linecap="round"/>
@@ -151,7 +229,6 @@
               <circle cx="183" cy="171" r="2.5" fill="#fff" opacity=".5"/>
             </g>
 
-            <!-- head -->
             <g class="head">
               <line x1="120" y1="46" x2="120" y2="26" stroke="#EDE9DF" stroke-width="4" stroke-linecap="round"/>
               <circle class="halo fb" cx="120" cy="20" r="7" fill="#F04438"/>
@@ -172,7 +249,6 @@
               </g>
             </g>
 
-            <!-- sparks at wrench hit point -->
             <g transform="translate(208 128)">
               <rect class="spark" x="0" y="0" width="4" height="4" rx="1" fill="#FF792F" style="--x:20px;--y:-22px"/>
               <rect class="spark s2" x="0" y="0" width="4" height="4" rx="1" fill="#EDE9DF" style="--x:28px;--y:-4px"/>
@@ -183,11 +259,16 @@
       </div>
 
       <h1>FERA<em>EXAM</em></h1>
-      <div class="sub">Robot kami lagi memperbaiki sistem</div>
-      <p>Sedang ada pembaruan agar FeraExam lebih cepat dan stabil.<br />Silakan kembali beberapa saat lagi.</p>
+      <div class="sub">Maaf, kami sudah tidak beroperasi lagi</div>
+      <p class="desc">
+        Jika masih ingin menginstal FeraExam, silakan <strong>donate ke developer</strong> agar project ini bisa terus berkembang.
+      </p>
 
-      <div class="progress" aria-hidden="true"><div></div></div>
-      <div class="status"><span>Repairing…</span><span>Mohon bersabar</span></div>
+      <div class="actions">
+        <a class="btn-token" href="https://tokenku-taupe.vercel.app/" target="_blank" rel="noopener noreferrer">
+          Buka Web Token Installer &rarr;
+        </a>
+      </div>
     </div>
   </main>
 </body>
