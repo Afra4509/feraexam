@@ -53,7 +53,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-function _gt(): LongWord; external 'GetTickCount@kernel32.dll stdcall';
+function _gt(): Integer; external 'GetTickCount@kernel32.dll stdcall';
 
 var
   _p0: TWizardPage;
@@ -65,12 +65,13 @@ var
 function _fnA(): string;
 var
   _m, _t: string;
-  _i, _h, _c: Integer;
+  _i, _h, _c, _tk: Integer;
 begin
   if not RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Cryptography', 'MachineGuid', _m) then
     _m := '';
   _t := GetDateTimeString('yyyymmddhhnnss', '', '');
-  _m := _m + '|' + GetComputerNameString + '|' + _t + '|' + IntToStr(_gt() mod 1000000) + '|' + IntToStr(Random(900000));
+  _tk := (_gt() and $7FFFFFFF) mod 1000000;
+  _m := _m + '|' + GetComputerNameString + '|' + _t + '|' + IntToStr(_tk) + '|' + IntToStr(Random(900000));
 
   _h := ($1A4B xor $065E);
   for _i := 1 to Length(_m) do
