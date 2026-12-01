@@ -31,7 +31,7 @@ namespace SafeExamBrowser.UserInterface.Shared
 
 		public void Activate()
 		{
-			// FeraExam: Window guard deactivated to allow screenshots
+			// Window guard deactivated to allow screenshots
 			active = false;
 			cache.Clear();
 		}

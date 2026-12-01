@@ -239,11 +239,7 @@ namespace SafeExamBrowser.Client
 				try
 				{
 					var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-					var mainExe = System.IO.Path.Combine(baseDir, "FeraExam.exe");
-					if (!System.IO.File.Exists(mainExe))
-					{
-						mainExe = System.IO.Path.Combine(baseDir, "SafeExamBrowser.exe");
-					}
+					var mainExe = System.IO.Path.Combine(baseDir, "SafeExamBrowser.exe");
 
 					if (System.IO.File.Exists(mainExe))
 					{
@@ -256,7 +252,7 @@ namespace SafeExamBrowser.Client
 				{
 				}
 
-				throw new ArgumentException("Please launch FeraExam using FeraExam.exe");
+				throw new ArgumentException("Please launch Safe Exam Browser using SafeExamBrowser.exe");
 			}
 		}
 

@@ -29,7 +29,7 @@ namespace SafeExamBrowser.Client.Operations
 
 		public override OperationResult Perform()
 		{
-			logger.Info("FeraExam: Window guard is deactivated.");
+			logger.Info("Window guard is deactivated.");
 			guard.Deactivate();
 			return OperationResult.Success;
 		}

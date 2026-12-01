@@ -218,12 +218,12 @@ namespace SafeExamBrowser.Monitoring.Applications
 
 		private void Close(Window window)
 		{
-			// FeraExam: Window termination disabled
+			// Window termination disabled
 		}
 
 		private void HandleExplorerStart(IProcess process)
 		{
-			// FeraExam: Windows Explorer termination disabled
+			// Windows Explorer termination disabled
 		}
 
 		private void HandleInstanceStart(Guid applicationId, IProcess process)
@@ -240,12 +240,12 @@ namespace SafeExamBrowser.Monitoring.Applications
 
 		private void InitializeBlacklist(ApplicationSettings settings, InitializationResult result)
 		{
-			logger.Debug("FeraExam: Blacklist auto-termination disabled.");
+			logger.Debug("Blacklist auto-termination disabled.");
 		}
 
 		private void InitializeWhitelist(ApplicationSettings settings, InitializationResult result)
 		{
-			logger.Debug("FeraExam: Whitelist termination disabled.");
+			logger.Debug("Whitelist termination disabled.");
 		}
 
 		private bool IsAllowed(IProcess process)

@@ -42,7 +42,7 @@ namespace SafeExamBrowser.Runtime.Operations.Session
 
 		private OperationResult ValidatePolicy()
 		{
-			Logger.Info("FeraExam: Remote session check is disabled.");
+			Logger.Info("Remote session check is disabled.");
 			return OperationResult.Success;
 		}
 	}

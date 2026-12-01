@@ -42,7 +42,7 @@ namespace SafeExamBrowser.Runtime.Operations.Session
 
 		public override OperationResult Perform()
 		{
-			Logger.Info("FeraExam: Kiosk lockdown is disabled.");
+			Logger.Info("Kiosk lockdown is disabled.");
 			activeMode = KioskMode.None;
 			return OperationResult.Success;
 		}

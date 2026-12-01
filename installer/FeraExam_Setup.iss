@@ -1,9 +1,9 @@
-; Script generated for FeraExam Installer
-#define MyAppName "FeraExam"
+; Script generated for Safe Exam Browser Installer
+#define MyAppName "Safe Exam Browser"
 #define MyAppVersion "3.8.0"
-#define MyAppPublisher "FeraExam / Afra4509"
-#define MyAppURL "https://github.com/Afra4509/feraexam"
-#define MyAppExeName "FeraExam.exe"
+#define MyAppPublisher "ETH Zürich"
+#define MyAppURL "https://safeexambrowser.org"
+#define MyAppExeName "SafeExamBrowser.exe"
 
 [Setup]
 AppId={{D8C9A310-9118-4720-A22C-58EBE2C20822}
@@ -13,12 +13,12 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={autopf}\SafeExamBrowser
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputDir=..\installer_output
-OutputBaseFilename=FeraExam_Setup
-SetupIconFile=..\FeraExam_Release\FeraExam.ico
+OutputBaseFilename=SafeExamBrowser_Setup
+SetupIconFile=..\src\SafeExamBrowser.Runtime\SafeExamBrowser.ico
 WizardImageFile=wizard_large.bmp
 WizardSmallImageFile=wizard_small.bmp
 Compression=lzma2/max
@@ -27,11 +27,11 @@ WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 
-; Full Windows Executable Metadata (Mitigates Unknown Binary Flags)
+; Full Windows Executable Metadata
 VersionInfoVersion=3.8.0.0
 VersionInfoCompany={#MyAppPublisher}
-VersionInfoDescription=FeraExam Setup Launcher (Windows 64-Bit)
-VersionInfoCopyright=Copyright (C) 2026 FeraExam. Licensed under MPL 2.0.
+VersionInfoDescription=Safe Exam Browser Setup (Windows 64-Bit)
+VersionInfoCopyright=Copyright (C) 2025 ETH Zürich, IT Services. Licensed under MPL 2.0.
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion=3.8.0.0
 
@@ -45,9 +45,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\FeraExam_Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\FeraExam.ico"
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\SafeExamBrowser.ico"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\FeraExam.ico"; Tasks: desktopicon
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\SafeExamBrowser.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent

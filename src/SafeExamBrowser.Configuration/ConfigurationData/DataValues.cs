@@ -57,12 +57,7 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			appConfig.BrowserLogFilePath = Path.Combine(logFolder, $"{logFilePrefix}_Browser.log");
 			appConfig.ClientId = Guid.NewGuid();
 			appConfig.ClientAddress = $"{AppConfig.BASE_ADDRESS}/client/{Guid.NewGuid()}";
-			var clientPath = Path.Combine(Path.GetDirectoryName(executable.Location), "FeraExam.Client.exe");
-			if (!File.Exists(clientPath))
-			{
-				clientPath = Path.Combine(Path.GetDirectoryName(executable.Location), $"{nameof(SafeExamBrowser)}.Client.exe");
-			}
-			appConfig.ClientExecutablePath = clientPath;
+			appConfig.ClientExecutablePath = Path.Combine(Path.GetDirectoryName(executable.Location), $"{nameof(SafeExamBrowser)}.Client.exe");
 			appConfig.ClientLogFilePath = Path.Combine(logFolder, $"{logFilePrefix}_Client.log");
 			appConfig.CodeSignatureHash = certificate?.GetCertHashString();
 			appConfig.ConfigurationFileExtension = ".seb";

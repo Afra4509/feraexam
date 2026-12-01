@@ -33,8 +33,8 @@ namespace SafeExamBrowser.Monitoring.Keyboard
 
 		public void Start()
 		{
-			// FeraExam: Keyboard interception disabled to allow normal keyboard shortcuts
-			logger.Info("FeraExam: Keyboard hook is disabled.");
+			// Keyboard interception disabled to allow normal keyboard shortcuts
+			logger.Info("Keyboard hook is disabled.");
 		}
 
 		public void Stop()

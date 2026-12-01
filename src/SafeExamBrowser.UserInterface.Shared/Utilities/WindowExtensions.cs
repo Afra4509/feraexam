@@ -52,7 +52,7 @@ namespace SafeExamBrowser.UserInterface.Shared.Utilities
 		{
 			var helper = new WindowInteropHelper(window);
 
-			// FeraExam: Display affinity 0 (WDA_NONE) to allow screenshots and screen capture
+			// Display affinity 0 (WDA_NONE) to allow screenshots and screen capture
 			return SetWindowDisplayAffinity(helper.Handle, 0);
 		}
 

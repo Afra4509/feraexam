@@ -33,11 +33,7 @@ namespace SafeExamBrowser.Client
 				try
 				{
 					var baseDir = AppDomain.CurrentDomain.BaseDirectory;
-					var mainExe = Path.Combine(baseDir, "FeraExam.exe");
-					if (!File.Exists(mainExe))
-					{
-						mainExe = Path.Combine(baseDir, "SafeExamBrowser.exe");
-					}
+					var mainExe = Path.Combine(baseDir, "SafeExamBrowser.exe");
 
 					if (File.Exists(mainExe))
 					{
@@ -72,7 +68,7 @@ namespace SafeExamBrowser.Client
 			}
 			else
 			{
-				MessageBox.Show("You can only run one instance of FeraExam at a time.", "Startup Not Allowed", MessageBoxButton.OK, MessageBoxImage.Information);
+				MessageBox.Show("You can only run one instance of Safe Exam Browser at a time.", "Startup Not Allowed", MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 		}
 

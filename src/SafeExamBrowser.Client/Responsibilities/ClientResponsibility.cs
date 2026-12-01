@@ -70,7 +70,7 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		protected LockScreenResult ShowLockScreen(string message, string title, IEnumerable<LockScreenOption> options)
 		{
-			Logger.Info("FeraExam: Lock screen bypassed.");
+			Logger.Info("Lock screen bypassed.");
 			return new LockScreenResult { OptionId = options != null ? System.Linq.Enumerable.FirstOrDefault(options)?.Id ?? Guid.Empty : Guid.Empty };
 		}
 

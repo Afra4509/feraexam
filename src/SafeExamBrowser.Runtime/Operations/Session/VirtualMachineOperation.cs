@@ -43,7 +43,7 @@ namespace SafeExamBrowser.Runtime.Operations.Session
 
 		private OperationResult ValidatePolicy()
 		{
-			Logger.Info("FeraExam: Virtual machine check is disabled.");
+			Logger.Info("Virtual machine check is disabled.");
 			return OperationResult.Success;
 		}
 	}

@@ -67,7 +67,6 @@ namespace SafeExamBrowser.Client
 				logger.Log(string.Empty);
 
 				DelegateClientReadyResponsibilities();
-				FeraExamCustomFeatures.OnClientReady(context, logger);
 			}
 
 			splashScreen.Hide();

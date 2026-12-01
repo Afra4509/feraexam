@@ -44,7 +44,7 @@ namespace SafeExamBrowser.Runtime.Operations.Session
 
 		private OperationResult CheckDisplayConfiguration()
 		{
-			Logger.Info("FeraExam: Display configuration check is disabled.");
+			Logger.Info("Display configuration check is disabled.");
 			return OperationResult.Success;
 		}
 

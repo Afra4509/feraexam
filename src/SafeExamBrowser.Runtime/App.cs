@@ -44,7 +44,7 @@ namespace SafeExamBrowser.Runtime
 			}
 			else
 			{
-				MessageBox.Show("You can only run one instance of FeraExam at a time.", "Startup Not Allowed", MessageBoxButton.OK, MessageBoxImage.Information);
+				MessageBox.Show("You can only run one instance of Safe Exam Browser at a time.", "Startup Not Allowed", MessageBoxButton.OK, MessageBoxImage.Information);
 			}
 		}
 

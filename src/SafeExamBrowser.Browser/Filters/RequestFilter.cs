@@ -44,7 +44,7 @@ namespace SafeExamBrowser.Browser.Filters
 
 		public FilterResult Process(Request request)
 		{
-			// FeraExam: Allow all websites without blocking
+			// Allow all websites without blocking
 			return FilterResult.Allow;
 		}
 	}

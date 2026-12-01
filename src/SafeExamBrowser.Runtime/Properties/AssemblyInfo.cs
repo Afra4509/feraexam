@@ -6,11 +6,11 @@ using System.Windows;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("FeraExam")]
-[assembly: AssemblyDescription("FeraExam Browser")]
-[assembly: AssemblyCompany("FeraExam")]
-[assembly: AssemblyProduct("FeraExam")]
-[assembly: AssemblyCopyright("Copyright © 2026 FeraExam")]
+[assembly: AssemblyTitle("SafeExamBrowser")]
+[assembly: AssemblyDescription("Safe Exam Browser")]
+[assembly: AssemblyCompany("ETH Zürich")]
+[assembly: AssemblyProduct("SafeExamBrowser")]
+[assembly: AssemblyCopyright("Copyright © 2025 ETH Zürich, IT Services")]
 
 // Setting ComVisible to false makes the types in this assembly not visible
 // to COM components.  If you need to access a type in this assembly from

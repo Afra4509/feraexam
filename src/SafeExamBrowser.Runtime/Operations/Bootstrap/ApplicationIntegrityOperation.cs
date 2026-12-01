@@ -29,7 +29,7 @@ namespace SafeExamBrowser.Runtime.Operations.Bootstrap
 
 		public OperationResult Perform()
 		{
-			logger.Info("FeraExam: Application integrity check passed.");
+			logger.Info("Application integrity check passed.");
 			return OperationResult.Success;
 		}
 
