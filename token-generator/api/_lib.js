@@ -1,12 +1,39 @@
 const crypto = require("crypto");
 
-// Fallback defaults used only if Vercel Environment Variables are not yet set.
-// Recommended: set VAULT_PIN and SESSION_SECRET in Vercel Project Settings -> Environment Variables.
 const DEFAULT_PIN_SHA256 = "9243a3d107820634d1a0dd0620f738a3f7fbe2bc89c11ce524ef2a3bbb12eec1"; // sha256("290208")
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString("hex");
 
 function getSessionSecret() {
   return process.env.SESSION_SECRET || process.env.VAULT_PIN || EPHEMERAL_SECRET;
+}
+
+function setNoCache(res) {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+}
+
+function isSameOrigin(req) {
+  const host = req.headers.host;
+  const origin = req.headers.origin;
+  const secFetchSite = req.headers["sec-fetch-site"];
+  if (secFetchSite && secFetchSite !== "same-origin" && secFetchSite !== "none") {
+    return false;
+  }
+  if (origin && host) {
+    try {
+      const u = new URL(origin);
+      if (u.host !== host) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function uaDigest(req) {
+  const ua = String((req && req.headers && req.headers["user-agent"]) || "");
+  return crypto.createHash("sha256").update(ua).digest("hex").slice(0, 16);
 }
 
 function verifyPin(pin) {
@@ -22,25 +49,28 @@ function verifyPin(pin) {
   return crypto.timingSafeEqual(digest, expected);
 }
 
-function signSession(ttlSeconds = 900) {
+function signSession(req, ttlSeconds = 300) {
   const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
   const nonce = crypto.randomBytes(12).toString("hex");
-  const payload = `${exp}.${nonce}`;
+  const uah = uaDigest(req);
+  const payload = `${exp}.${nonce}.${uah}`;
   const sig = crypto.createHmac("sha256", getSessionSecret()).update(payload).digest("hex");
   return `${payload}.${sig}`;
 }
 
-function verifySession(cookieHeader) {
+function verifySession(req) {
+  const cookieHeader = req && req.headers && req.headers.cookie;
   if (!cookieHeader) return false;
   const match = cookieHeader.match(/(?:^|;\s*)_seb_sess=([^;]+)/);
   if (!match) return false;
   const parts = decodeURIComponent(match[1]).split(".");
-  if (parts.length !== 3) return false;
-  const [expStr, nonce, sig] = parts;
+  if (parts.length !== 4) return false;
+  const [expStr, nonce, uah, sig] = parts;
   const exp = Number(expStr);
   if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return false;
+  if (uah !== uaDigest(req)) return false;
 
-  const payload = `${expStr}.${nonce}`;
+  const payload = `${expStr}.${nonce}.${uah}`;
   const expectedSig = crypto.createHmac("sha256", getSessionSecret()).update(payload).digest("hex");
   const a = Buffer.from(sig, "utf8");
   const b = Buffer.from(expectedSig, "utf8");
@@ -64,4 +94,4 @@ function computeInstallerToken(reqCode) {
   return String(state % 1000000).padStart(6, "0");
 }
 
-module.exports = { verifyPin, signSession, verifySession, computeInstallerToken };
+module.exports = { setNoCache, isSameOrigin, verifyPin, signSession, verifySession, computeInstallerToken };

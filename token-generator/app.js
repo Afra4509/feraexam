@@ -39,12 +39,22 @@
     pinInput.focus();
   }
 
-  // Check if an active HttpOnly session cookie already exists
-  fetch("/api/auth", { method: "GET", credentials: "same-origin" })
-    .then((r) => {
-      if (r.ok) openVault();
-    })
-    .catch(() => {});
+  function resetAllAndRevoke() {
+    history = [];
+    renderHistory();
+    reqInput.value = "";
+    tokenValue.textContent = "------";
+    resultBox.classList.remove("ready");
+    copyBtn.disabled = true;
+    fetch("/api/auth", { method: "DELETE", credentials: "same-origin", cache: "no-store" }).catch(() => {});
+    showGate();
+  }
+
+  // Always revoke any previous session on page load/refresh or bfcache restore
+  resetAllAndRevoke();
+  window.addEventListener("pageshow", (ev) => {
+    if (ev.persisted) resetAllAndRevoke();
+  });
 
   togglePinBtn.addEventListener("click", () => {
     const isPw = pinInput.type === "password";
@@ -82,6 +92,7 @@
       const res = await fetch("/api/auth", {
         method: "POST",
         credentials: "same-origin",
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pin })
       });
@@ -173,6 +184,7 @@
       const res = await fetch("/api/token", {
         method: "POST",
         credentials: "same-origin",
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ requestCode: clean })
       });

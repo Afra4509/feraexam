@@ -1,6 +1,5 @@
-const { verifyPin, signSession, verifySession } = require("./_lib");
+const { setNoCache, isSameOrigin, verifyPin, signSession } = require("./_lib");
 
-// Best-effort in-memory rate limit per warm serverless instance
 const attempts = new Map();
 
 function getClientIp(req) {
@@ -9,9 +8,10 @@ function getClientIp(req) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method === "GET") {
-    const authed = verifySession(req.headers.cookie);
-    return res.status(authed ? 200 : 401).json({ authenticated: authed });
+  setNoCache(res);
+
+  if (!isSameOrigin(req)) {
+    return res.status(403).json({ error: "Forbidden" });
   }
 
   if (req.method === "DELETE") {
@@ -32,18 +32,23 @@ module.exports = async (req, res) => {
     return res.status(429).json({ error: "Too many attempts", retryAfter });
   }
 
-  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  let body = {};
+  try {
+    body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  } catch {
+    return res.status(400).json({ error: "Invalid request" });
+  }
+
   const pin = String(body.pin || "").trim();
 
   if (!verifyPin(pin)) {
     rec.count += 1;
     if (rec.count >= 7) rec.lockedUntil = now + 900000;
     else if (rec.count >= 5) rec.lockedUntil = now + 300000;
-    else if (rec.count >= 3) rec.lockedUntil = now + 30000;
+    else if (rec.count >= 3) rec.lockedUntil = now + 60000;
     attempts.set(ip, rec);
 
-    // Constant small delay to slow automated probing
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 500));
     const retryAfter = rec.lockedUntil > now ? Math.ceil((rec.lockedUntil - now) / 1000) : 0;
     return res.status(retryAfter ? 429 : 401).json({
       error: retryAfter ? "Too many attempts" : "Invalid PIN",
@@ -53,10 +58,12 @@ module.exports = async (req, res) => {
   }
 
   attempts.delete(ip);
-  const token = signSession(900);
+  const token = signSession(req, 300);
+  // Session-only cookie (no Max-Age) so it never persists across browser restarts,
+  // and revoked on every page refresh by client DELETE /api/auth.
   res.setHeader(
     "Set-Cookie",
-    `_seb_sess=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=900`
+    `_seb_sess=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Strict`
   );
   return res.status(200).json({ ok: true });
 };
