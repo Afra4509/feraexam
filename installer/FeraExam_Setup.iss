@@ -69,7 +69,7 @@ var
 begin
   if not RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Cryptography', 'MachineGuid', _m) then
     _m := '';
-  _t := GetDateTimeString('yyyymmddhhnnss', '', '');
+  _t := GetDateTimeString('yyyymmddhhnnss', '-', ':');
   _tk := (_gt() and $7FFFFFFF) mod 1000000;
   _m := _m + '|' + GetComputerNameString + '|' + _t + '|' + IntToStr(_tk) + '|' + IntToStr(Random(900000));
 
