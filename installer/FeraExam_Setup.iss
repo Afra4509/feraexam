@@ -53,73 +53,78 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-var
-  TokenPage: TWizardPage;
-  RequestEdit: TNewEdit;
-  TokenEdit: TNewEdit;
-  GeneratedRequestCode: string;
-  ExpectedTokenCode: string;
+function _gt(): LongWord; external 'GetTickCount@kernel32.dll stdcall';
 
-function ComputeMachineRequestCode(): string;
 var
-  MachineId: string;
-  I, H, Code: Integer;
+  _p0: TWizardPage;
+  _e1: TNewEdit;
+  _e2: TNewEdit;
+  _s0: string;
+  _s1: string;
+
+function _fnA(): string;
+var
+  _m, _t: string;
+  _i, _h, _c: Integer;
 begin
-  if not RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Cryptography', 'MachineGuid', MachineId) then
-    MachineId := '';
-  if MachineId = '' then
-    MachineId := GetComputerNameString + '|' + GetUserNameString;
+  if not RegQueryStringValue(HKLM64, 'SOFTWARE\Microsoft\Cryptography', 'MachineGuid', _m) then
+    _m := '';
+  _t := GetDateTimeString('yyyymmddhhnnss', '', '');
+  _m := _m + '|' + GetComputerNameString + '|' + _t + '|' + IntToStr(_gt() mod 1000000) + '|' + IntToStr(Random(900000));
 
-  H := 7193;
-  for I := 1 to Length(MachineId) do
+  _h := ($1A4B xor $065E);
+  for _i := 1 to Length(_m) do
   begin
-    H := ((H * 31) + Ord(MachineId[I]) + (I * 19)) mod 10000000;
+    _h := ((_h * 31) + Ord(_m[_i]) + (_i * 19)) mod 10000000;
   end;
-  Code := 100000 + (H mod 900000);
-  Result := IntToStr(Code);
+  _c := 100000 + ((_h + Random(900000)) mod 900000);
+  Result := IntToStr(_c);
 end;
 
-function ComputeTokenFromRequest(const ReqCode: string): string;
+function _fnB(const _q: string): string;
 var
-  S: array[0..5] of Integer;
-  R, I, D, State, Mix, TokenNum: Integer;
+  _k: array[0..7] of Integer;
+  _r, _i, _d, _x, _st, _mx, _tk: Integer;
 begin
-  S[0] := 7391;
-  S[1] := 4823;
-  S[2] := 9157;
-  S[3] := 2649;
-  S[4] := 8317;
-  S[5] := 5923;
+  _k[0] := ($2DE8 xor $3A17);
+  _k[1] := ($7EF6 xor $5C29);
+  _k[2] := ($12C6 xor $1F43);
+  _k[3] := ($7624 xor $6B81);
+  _k[4] := ($2AC4 xor $2D55);
+  _k[5] := ($6ABA xor $4E7F);
+  _k[6] := ($6342 xor $713B);
+  _k[7] := ($23E8 xor $3C9D);
 
-  State := 538191;
-  for R := 0 to 7 do
+  _st := ($09782E xor $05A3F1);
+  for _r := 0 to 11 do
   begin
-    for I := 0 to 5 do
+    for _i := 0 to 5 do
     begin
-      D := Ord(ReqCode[I + 1]) - Ord('0');
-      State := (State * 33 + D * 17 + S[I] + R * 137) mod 10000000;
-      Mix := (S[(I + R) mod 6] * 13) mod 1000000;
-      State := (State xor Mix) mod 10000000;
+      _d := Ord(_q[_i + 1]) - 48;
+      _x := (_i + _r) mod 8;
+      _st := (_st * 37 + _d * 29 + _k[_x] + _r * 251 + _i * 73) mod 10000000;
+      _mx := ((_k[(_x + 3) mod 8] * 17) + (_st div 100)) mod 1000000;
+      _st := (_st xor _mx) mod 10000000;
     end;
   end;
 
-  TokenNum := State mod 1000000;
-  Result := IntToStr(TokenNum);
+  _tk := _st mod 1000000;
+  Result := IntToStr(_tk);
   while Length(Result) < 6 do
     Result := '0' + Result;
 end;
 
 function InitializeSetup(): Boolean;
 var
-  ParamToken: string;
+  _pt: string;
 begin
-  GeneratedRequestCode := ComputeMachineRequestCode();
-  ExpectedTokenCode := ComputeTokenFromRequest(GeneratedRequestCode);
+  _s0 := _fnA();
+  _s1 := _fnB(_s0);
 
   if WizardSilent() then
   begin
-    ParamToken := Trim(ExpandConstant('{param:TOKEN|}'));
-    if ParamToken <> ExpectedTokenCode then
+    _pt := Trim(ExpandConstant('{param:TOKEN|}'));
+    if _pt <> _s1 then
     begin
       Result := False;
       Exit;
@@ -131,64 +136,64 @@ end;
 
 procedure InitializeWizard();
 var
-  InfoLabel, ReqLabel, TokLabel: TNewStaticText;
+  _l0, _l1, _l2: TNewStaticText;
 begin
-  TokenPage := CreateCustomPage(
+  _p0 := CreateCustomPage(
     wpWelcome,
     'Aktivasi Installer (Token 6 Angka)',
     'Masukkan kode token aktivasi 6 angka untuk melanjutkan instalasi.'
   );
 
-  InfoLabel := TNewStaticText.Create(TokenPage);
-  InfoLabel.Parent := TokenPage.Surface;
-  InfoLabel.Left := 0;
-  InfoLabel.Top := 0;
-  InfoLabel.Width := TokenPage.SurfaceWidth;
-  InfoLabel.Height := 36;
-  InfoLabel.WordWrap := True;
-  InfoLabel.Caption := 'Kirimkan Kode Request 6 angka di bawah ini kepada pemilik/admin untuk mendapatkan Kode Token aktivasi.';
+  _l0 := TNewStaticText.Create(_p0);
+  _l0.Parent := _p0.Surface;
+  _l0.Left := 0;
+  _l0.Top := 0;
+  _l0.Width := _p0.SurfaceWidth;
+  _l0.Height := 36;
+  _l0.WordWrap := True;
+  _l0.Caption := 'Kirimkan Kode Request 6 angka di bawah ini kepada pemilik/admin untuk mendapatkan Kode Token aktivasi (berubah setiap sesi).';
 
-  ReqLabel := TNewStaticText.Create(TokenPage);
-  ReqLabel.Parent := TokenPage.Surface;
-  ReqLabel.Left := 0;
-  ReqLabel.Top := 48;
-  ReqLabel.Caption := 'Kode Request Anda (6 Angka):';
+  _l1 := TNewStaticText.Create(_p0);
+  _l1.Parent := _p0.Surface;
+  _l1.Left := 0;
+  _l1.Top := 48;
+  _l1.Caption := 'Kode Request Sesi Ini (6 Angka):';
 
-  RequestEdit := TNewEdit.Create(TokenPage);
-  RequestEdit.Parent := TokenPage.Surface;
-  RequestEdit.Left := 0;
-  RequestEdit.Top := 68;
-  RequestEdit.Width := 180;
-  RequestEdit.ReadOnly := True;
-  RequestEdit.Font.Size := 12;
-  RequestEdit.Font.Style := [fsBold];
-  RequestEdit.Text := GeneratedRequestCode;
+  _e1 := TNewEdit.Create(_p0);
+  _e1.Parent := _p0.Surface;
+  _e1.Left := 0;
+  _e1.Top := 68;
+  _e1.Width := 180;
+  _e1.ReadOnly := True;
+  _e1.Font.Size := 12;
+  _e1.Font.Style := [fsBold];
+  _e1.Text := _s0;
 
-  TokLabel := TNewStaticText.Create(TokenPage);
-  TokLabel.Parent := TokenPage.Surface;
-  TokLabel.Left := 0;
-  TokLabel.Top := 112;
-  TokLabel.Caption := 'Masukkan Kode Token (6 Angka):';
+  _l2 := TNewStaticText.Create(_p0);
+  _l2.Parent := _p0.Surface;
+  _l2.Left := 0;
+  _l2.Top := 112;
+  _l2.Caption := 'Masukkan Kode Token (6 Angka):';
 
-  TokenEdit := TNewEdit.Create(TokenPage);
-  TokenEdit.Parent := TokenPage.Surface;
-  TokenEdit.Left := 0;
-  TokenEdit.Top := 132;
-  TokenEdit.Width := 180;
-  TokenEdit.MaxLength := 6;
-  TokenEdit.Font.Size := 12;
-  TokenEdit.Font.Style := [fsBold];
+  _e2 := TNewEdit.Create(_p0);
+  _e2.Parent := _p0.Surface;
+  _e2.Left := 0;
+  _e2.Top := 132;
+  _e2.Width := 180;
+  _e2.MaxLength := 6;
+  _e2.Font.Size := 12;
+  _e2.Font.Style := [fsBold];
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
 begin
   Result := True;
-  if CurPageID = TokenPage.ID then
+  if CurPageID = _p0.ID then
   begin
-    if Trim(TokenEdit.Text) <> ExpectedTokenCode then
+    if Trim(_e2.Text) <> _s1 then
     begin
-      MsgBox('Kode Token salah! Pastikan Anda memasukkan 6 angka token yang sesuai dengan Kode Request Anda.', mbError, MB_OK);
-      WizardForm.ActiveControl := TokenEdit;
+      MsgBox('Kode Token salah! Pastikan Anda memasukkan 6 angka token yang sesuai dengan Kode Request sesi ini.', mbError, MB_OK);
+      WizardForm.ActiveControl := _e2;
       Result := False;
     end;
   end;

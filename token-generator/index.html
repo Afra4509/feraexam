@@ -213,83 +213,13 @@
     </div>
 
     <p class="note">
-      * Algoritma berjalan 100% offline dan identik dengan <code>SafeExamBrowser_Setup.exe</code>.
-      Setiap perangkat memiliki Kode Request unik sehingga token tidak dapat digunakan di PC lain.
+      * Algoritma berjalan 100% offline, terenkripsi, dan identik dengan <code>SafeExamBrowser_Setup.exe</code>.
+      Setiap kali installer dibuka, Kode Request baru akan dibuat sehingga token tidak dapat dipakai ulang.
     </p>
   </div>
 
   <script>
-    // Algoritma identik dengan ComputeTokenFromRequest() di installer/FeraExam_Setup.iss
-    function computeTokenFromRequest(reqCode) {
-      if (!/^\d{6}$/.test(reqCode)) return null;
-      const S = [7391, 4823, 9157, 2649, 8317, 5923];
-      let state = 538191;
-      for (let r = 0; r < 8; r++) {
-        for (let i = 0; i < 6; i++) {
-          const d = reqCode.charCodeAt(i) - 48;
-          state = (state * 33 + d * 17 + S[i] + r * 137) % 10000000;
-          const mix = (S[(i + r) % 6] * 13) % 1000000;
-          state = (state ^ mix) % 10000000;
-        }
-      }
-      const tokenNum = state % 1000000;
-      return String(tokenNum).padStart(6, "0");
-    }
-
-    const reqInput = document.getElementById("reqInput");
-    const genBtn = document.getElementById("genBtn");
-    const resultBox = document.getElementById("resultBox");
-    const tokenValue = document.getElementById("tokenValue");
-    const copyBtn = document.getElementById("copyBtn");
-    const historyList = document.getElementById("historyList");
-    const historyItems = [];
-
-    function updateToken(saveHistory) {
-      const clean = reqInput.value.replace(/\D/g, "").slice(0, 6);
-      if (reqInput.value !== clean) reqInput.value = clean;
-
-      const token = computeTokenFromRequest(clean);
-      if (token) {
-        tokenValue.textContent = token;
-        tokenValue.classList.remove("empty");
-        resultBox.classList.add("active");
-        copyBtn.disabled = false;
-
-        if (saveHistory && !historyItems.some(x => x.req === clean)) {
-          historyItems.unshift({ req: clean, tok: token });
-          renderHistory();
-        }
-      } else {
-        tokenValue.textContent = "------";
-        tokenValue.classList.add("empty");
-        resultBox.classList.remove("active");
-        copyBtn.disabled = true;
-      }
-    }
-
-    function renderHistory() {
-      historyList.innerHTML = historyItems.slice(0, 10).map(item =>
-        `<li><span>REQ: ${item.req}</span><span class="tok">TOKEN: ${item.tok}</span></li>`
-      ).join("");
-    }
-
-    reqInput.addEventListener("input", () => updateToken(reqInput.value.length === 6));
-    reqInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") updateToken(true);
-    });
-    genBtn.addEventListener("click", () => updateToken(true));
-
-    copyBtn.addEventListener("click", async () => {
-      const tok = tokenValue.textContent;
-      if (!/^\d{6}$/.test(tok)) return;
-      try {
-        await navigator.clipboard.writeText(tok);
-        copyBtn.textContent = "Tersalin!";
-        setTimeout(() => { copyBtn.textContent = "Salin Token"; }, 1200);
-      } catch {
-        copyBtn.textContent = "Pilih & Ctrl+C";
-      }
-    });
+    (function(){var _k=[0xA7,0x3D,0x59,0xE2,0x1B,0xC4,0x8F,0x61],_p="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",_b=atob(_p),_o=[];for(var i=0;i<_b.length;i++){_o.push(_b.charCodeAt(i)^_k[i%_k.length]^((i*13)&255));}new Function(new TextDecoder().decode(new Uint8Array(_o)))();})();
   </script>
 </body>
 </html>
