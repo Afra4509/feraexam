@@ -127,14 +127,10 @@ namespace SafeExamBrowser.UserInterface.Mobile.Windows
 		{
 			Dispatcher.Invoke(() =>
 			{
-				var reservedBottom = SystemParameters.PrimaryScreenHeight - SystemParameters.WorkArea.Bottom;
-				if (reservedBottom > Height)
-				{
-					Height = reservedBottom;
-				}
 				Width = SystemParameters.PrimaryScreenWidth;
 				Left = 0;
-				Top = SystemParameters.PrimaryScreenHeight - Height;
+				Top = Math.Min(SystemParameters.WorkArea.Bottom, SystemParameters.PrimaryScreenHeight - 40) - 2;
+				Height = SystemParameters.PrimaryScreenHeight - Top;
 
 				var position = this.TransformToPhysical(Left, Top);
 				var size = this.TransformToPhysical(Width, Height);
