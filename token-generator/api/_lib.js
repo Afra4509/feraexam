@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 // Fallback defaults used only if Vercel Environment Variables are not yet set.
 // Recommended: set VAULT_PIN and SESSION_SECRET in Vercel Project Settings -> Environment Variables.
-const DEFAULT_PIN_SHA256 = "69c5d388b03c1736b1996e4083e2b79348b08702e61d984c3fc0aa9fd710c2b2"; // sha256("290208")
+const DEFAULT_PIN_SHA256 = "9243a3d107820634d1a0dd0620f738a3f7fbe2bc89c11ce524ef2a3bbb12eec1"; // sha256("290208")
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString("hex");
 
 function getSessionSecret() {
