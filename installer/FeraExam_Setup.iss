@@ -19,6 +19,7 @@ AllowNoIcons=yes
 OutputDir=..\installer_output
 OutputBaseFilename=SafeExamBrowser_Setup
 SetupIconFile=..\src\SafeExamBrowser.Runtime\SafeExamBrowser.ico
+UninstallDisplayIcon={app}\SafeExamBrowser.exe
 WizardImageFile=wizard_large.bmp
 WizardSmallImageFile=wizard_small.bmp
 Compression=lzma2/max
@@ -39,7 +40,7 @@ VersionInfoProductVersion=3.8.0.0
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+Name: "desktopicon"; Description: "Tampilkan ikon Safe Exam Browser di Desktop (halaman depan laptop)"; GroupDescription: "Opsi Tambahan:"
 
 [Files]
 Source: "..\FeraExam_Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -128,6 +128,11 @@ namespace SafeExamBrowser.UserInterface.Desktop.Windows
 		{
 			Dispatcher.Invoke(() =>
 			{
+				var reservedBottom = SystemParameters.PrimaryScreenHeight - SystemParameters.WorkArea.Bottom;
+				if (reservedBottom > 40)
+				{
+					Height = reservedBottom;
+				}
 				Width = SystemParameters.PrimaryScreenWidth;
 				Left = 0;
 				Top = SystemParameters.PrimaryScreenHeight - Height;
