@@ -15,7 +15,8 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === "DELETE") {
-    res.setHeader("Set-Cookie", "_seb_sess=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0");
+    const isHttps = req.headers["x-forwarded-proto"] === "https";
+    res.setHeader("Set-Cookie", `_seb_sess=; Path=/; HttpOnly;${isHttps ? " Secure;" : ""} SameSite=Strict; Max-Age=0`);
     return res.status(200).json({ ok: true });
   }
 
@@ -59,11 +60,12 @@ module.exports = async (req, res) => {
 
   attempts.delete(ip);
   const token = signSession(req, 300);
+  const isHttps = req.headers["x-forwarded-proto"] === "https";
   // Session-only cookie (no Max-Age) so it never persists across browser restarts,
   // and revoked on every page refresh by client DELETE /api/auth.
   res.setHeader(
     "Set-Cookie",
-    `_seb_sess=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Strict`
+    `_seb_sess=${encodeURIComponent(token)}; Path=/; HttpOnly;${isHttps ? " Secure;" : ""} SameSite=Strict`
   );
   return res.status(200).json({ ok: true });
 };

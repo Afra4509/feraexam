@@ -1,10 +1,10 @@
 const crypto = require("crypto");
 
 const DEFAULT_PIN_SHA256 = "9243a3d107820634d1a0dd0620f738a3f7fbe2bc89c11ce524ef2a3bbb12eec1"; // sha256("290208")
-const EPHEMERAL_SECRET = crypto.randomBytes(32).toString("hex");
+const FALLBACK_SECRET = crypto.createHash("sha256").update(DEFAULT_PIN_SHA256 + "|SEB_VAULT_SESS_KEY").digest("hex");
 
 function getSessionSecret() {
-  return process.env.SESSION_SECRET || process.env.VAULT_PIN || EPHEMERAL_SECRET;
+  return process.env.SESSION_SECRET || process.env.VAULT_PIN || FALLBACK_SECRET;
 }
 
 function setNoCache(res) {
